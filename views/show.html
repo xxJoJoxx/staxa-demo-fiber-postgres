@@ -1,0 +1,38 @@
+{{if .Flash}}
+<div class="flash flash-success">{{.Flash}}</div>
+{{end}}
+
+<div class="page-header">
+    <h2>{{.Contact.Name}}</h2>
+    <div>
+        <a href="/contacts/{{.Contact.ID}}/edit" class="btn btn-primary">Edit</a>
+        <form action="/contacts/{{.Contact.ID}}/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this contact?')">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="detail-row">
+        <span class="label">Email</span>
+        <span>{{.Contact.Email}}</span>
+    </div>
+    <div class="detail-row">
+        <span class="label">Phone</span>
+        <span>{{if .Contact.Phone}}{{.Contact.Phone}}{{else}}&mdash;{{end}}</span>
+    </div>
+    <div class="detail-row">
+        <span class="label">Notes</span>
+        <span>{{if .Contact.Notes}}{{.Contact.Notes}}{{else}}&mdash;{{end}}</span>
+    </div>
+    <div class="detail-row">
+        <span class="label">Created</span>
+        <span>{{.Contact.CreatedAt.Format "Jan 02, 2006 3:04 PM"}}</span>
+    </div>
+    <div class="detail-row">
+        <span class="label">Updated</span>
+        <span>{{.Contact.UpdatedAt.Format "Jan 02, 2006 3:04 PM"}}</span>
+    </div>
+</div>
+
+<a href="/" class="btn">&larr; Back to list</a>

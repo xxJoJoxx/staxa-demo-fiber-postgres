@@ -1,0 +1,36 @@
+<div class="page-header">
+    <h2>New Contact</h2>
+</div>
+
+{{if .Errors}}
+<div class="flash flash-error">
+    <ul>
+        {{range .Errors}}<li>{{.}}</li>{{end}}
+    </ul>
+</div>
+{{end}}
+
+<div class="card">
+    <form action="/contacts" method="POST">
+        <div class="form-group">
+            <label for="name">Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" value="{{.Name}}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" value="{{.Email}}" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{.Phone}}">
+        </div>
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4">{{.Notes}}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Contact</button>
+            <a href="/" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>

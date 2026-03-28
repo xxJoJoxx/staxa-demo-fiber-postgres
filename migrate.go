@@ -1,0 +1,18 @@
+package main
+
+import "context"
+
+func Migrate() error {
+	_, err := db.Exec(context.Background(), `
+		CREATE TABLE IF NOT EXISTS contacts (
+			id          SERIAL PRIMARY KEY,
+			name        VARCHAR(255) NOT NULL,
+			email       VARCHAR(255) NOT NULL,
+			phone       VARCHAR(50),
+			notes       TEXT,
+			created_at  TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+			updated_at  TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+		)
+	`)
+	return err
+}
